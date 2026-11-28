@@ -1,40 +1,187 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-    <meta charset="UTF-8">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Official Typing Exam System - Final</title>
     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
     <style>
-        :root { --blue: #0056b3; --green: #28a745; --red: #dc3545; --bg: #f4f7f6; --teal: #17a2b8; }
-        html, body { height: 100%; margin: 0; font-family: 'Segoe UI', Arial, sans-serif; background: var(--bg); overflow-x: hidden; }
-        .container { display: flex; flex-direction: column; min-height: 100vh; padding: 20px; box-sizing: border-box; }
-        .box { background: #fff; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); padding: 20px; margin-bottom: 10px; }
-        .hidden { display: none !important; }
-        
-        .auth-card { max-width: 400px; margin: 50px auto; text-align: center; border-top: 5px solid var(--blue); }
-        input, select { width: 100%; padding: 12px; margin: 8px 0; border: 1px solid #ddd; border-radius: 5px; box-sizing: border-box; }
-        .btn-main { background: var(--blue); color: white; padding: 12px; border: none; border-radius: 5px; width: 100%; cursor: pointer; font-weight: bold; }
-        
-        .result-header { color: #004085; text-align: center; font-size: 24px; margin-bottom: 20px; font-weight: bold; border-bottom: 2px solid #eee; padding-bottom: 10px;}
-        .result-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 15px; }
-        .card { padding: 12px; border: 1px solid #ddd; background: #fff; border-radius: 8px; font-size: 14px; }
-        .card h4 { margin: -12px -12px 10px -12px; padding: 10px; font-size: 15px; border-radius: 8px 8px 0 0; border-bottom: 1px solid #eee; }
+        :root {
+            --blue: #0056b3;
+            --green: #28a745;
+            --red: #dc3545;
+            --bg: #f4f7f6;
+            --teal: #17a2b8;
+        }
+        html, body {
+            height: 100%;
+            margin: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: var(--bg);
+            overflow-x: hidden;
+        }
+        .container {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        .box {
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            margin-bottom: 10px;
+        }
+        .hidden {
+            display: none !important;
+        }
+
+        .auth-card {
+            max-width: 400px;
+            margin: 50px auto;
+            text-align: center;
+            border-top: 5px solid var(--blue);
+        }
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            box-sizing: border-box;
+            font-family: inherit;
+        }
+        .btn-main {
+            background: var(--blue);
+            color: #fff;
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            width: 100%;
+            cursor: pointer;
+            font-weight: bold;
+            font-family: inherit;
+        }
+        .btn-main:hover {
+            opacity: 0.94;
+        }
+
+        .result-header {
+            color: #004085;
+            text-align: center;
+            font-size: 24px;
+            margin-bottom: 20px;
+            font-weight: bold;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+        .result-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 15px;
+        }
+        .card {
+            padding: 12px;
+            border: 1px solid #ddd;
+            background: #fff;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+        .card h4 {
+            margin: -12px -12px 10px -12px;
+            padding: 10px;
+            font-size: 15px;
+            border-radius: 8px 8px 0 0;
+            border-bottom: 1px solid #eee;
+        }
         .c-green h4 { color: #28a745; background: #f8fff9; }
         .c-orange h4 { color: #d35400; background: #fffaf0; }
         .c-red h4 { color: #dc3545; background: #fff5f5; }
-        .card p { margin: 10px 0; display: flex; justify-content: space-between; border-bottom: 1px dashed #eee; padding-bottom: 5px;}
-        .status-banner { background: var(--teal); color: white; text-align: center; padding: 15px; border-radius: 8px; font-size: 22px; font-weight: bold; margin: 20px 0; display: flex; justify-content: center; align-items: center; gap: 20px;}
-        .status-tag { background: white; color: var(--green); padding: 5px 25px; border-radius: 5px; }
+        .card p {
+            margin: 10px 0;
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px dashed #eee;
+            padding-bottom: 5px;
+        }
+        .status-banner {
+            background: var(--teal);
+            color: #fff;
+            text-align: center;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 22px;
+            font-weight: bold;
+            margin: 20px 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .status-tag {
+            background: #fff;
+            color: var(--green);
+            padding: 5px 25px;
+            border-radius: 5px;
+        }
 
-        #passage-stable { font-size: 24px; line-height: 1.8; height: 280px; overflow-y: auto; text-align: justify; user-select: none; margin-bottom: 20px; }
-        .input-box { border: 2px solid var(--blue); border-radius: 8px; padding: 15px; background: #fff; margin-top: 10px; }
-        textarea { width: 100%; height: 110px; font-size: 20px; border: none; outline: none; resize: none; font-family: inherit; }
+        #passage-stable {
+            font-size: 24px;
+            line-height: 1.8;
+            height: 280px;
+            overflow-y: auto;
+            text-align: justify;
+            user-select: none;
+            margin-bottom: 20px;
+        }
+        .input-box {
+            border: 2px solid var(--blue);
+            border-radius: 8px;
+            padding: 15px;
+            background: #fff;
+            margin-top: 10px;
+        }
+        textarea {
+            width: 100%;
+            height: 110px;
+            font-size: 20px;
+            border: none;
+            outline: none;
+            resize: none;
+            font-family: inherit;
+            box-sizing: border-box;
+        }
 
-        table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; }
-        th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
-        .error-highlight { background-color: #ffcccc; color: #cc0000; text-decoration: underline; padding: 1px 4px; border-radius: 3px; }
-        .correct-word { color: #155724; }
-        .expiry-edit { width: 130px !important; padding: 5px !important; margin: 0 !important; font-size: 11px; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            font-size: 13px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+        .error-highlight {
+            background-color: #ffcccc;
+            color: #cc0000;
+            text-decoration: underline;
+            padding: 1px 4px;
+            border-radius: 3px;
+        }
+        .correct-word {
+            color: #155724;
+        }
+        .expiry-edit {
+            width: 130px !important;
+            padding: 5px !important;
+            margin: 0 !important;
+            font-size: 11px;
+        }
 
         @media (max-width: 768px) {
             .result-grid { grid-template-columns: 1fr; }
@@ -44,6 +191,7 @@
 <body>
 
 <div class="container">
+    <!-- লগইন পেজ -->
     <div id="page-login" class="box auth-card">
         <h2 style="color: var(--blue);">লগইন করুন</h2>
         <input type="text" id="login-user" placeholder="Gmail (ইউজারনেম)">
@@ -51,9 +199,11 @@
         <button class="btn-main" onclick="doLogin()">লগইন</button>
         <p><a href="#" onclick="showPage('page-recover')">পাসওয়ার্ড ভুলে গেছেন?</a></p>
         <p>অ্যাকাউন্ট নেই? <a href="#" onclick="showPage('page-signup')">রেজিস্ট্রেশন করুন</a></p>
-        <hr><button onclick="showPage('page-admin-auth')" style="background:none; border:none; color:silver; cursor:pointer; font-size:10px;">Admin</button>
+        <hr>
+        <button onclick="showPage('page-admin-auth')" style="background:none; border:none; color:silver; cursor:pointer; font-size:10px;">Admin</button>
     </div>
 
+    <!-- পাসওয়ার্ড উদ্ধার পেজ -->
     <div id="page-recover" class="box auth-card hidden">
         <h2 style="color: var(--blue);">পাসওয়ার্ড উদ্ধার</h2>
         <input type="text" id="recover-email" placeholder="আপনার নিবন্ধিত Gmail দিন">
@@ -61,6 +211,7 @@
         <button onclick="showPage('page-login')" style="margin-top:10px; border:none; background:none; color:gray; cursor:pointer;">লগইন পেজে ফিরুন</button>
     </div>
 
+    <!-- রেজিস্ট্রেশন পেজ -->
     <div id="page-signup" class="box auth-card hidden">
         <h2 style="color: var(--green);">রেজিস্ট্রেশন</h2>
         <div id="sign-inputs">
@@ -77,6 +228,7 @@
         <p><a href="#" onclick="showPage('page-login')">লগইন করুন</a></p>
     </div>
 
+    <!-- অ্যাডমিন লগইন পেজ -->
     <div id="page-admin-auth" class="box auth-card hidden">
         <h2 style="color: var(--blue);">Admin Login</h2>
         <input type="password" id="admin-entry-pass" placeholder="এডমিন পাসওয়ার্ড দিন">
@@ -84,16 +236,22 @@
         <button onclick="showPage('page-login')" style="margin-top:10px; background:none; border:none; color:gray; cursor:pointer;">ফিরে যান</button>
     </div>
 
+    <!-- পরীক্ষা পেজ -->
     <div id="page-exam" class="hidden">
         <div class="box" style="display: flex; justify-content: space-between; align-items: center;">
             <div>👤 নাম: <b><span id="display-name"></span></b></div>
             <div style="color: var(--red); font-size: 20px; font-weight: bold;">সময়: <span id="timer">00:00</span></div>
         </div>
         <div id="passage-stable" class="box"><div id="p-text"></div></div>
-        <div class="input-box"><textarea id="t-input" placeholder="টাইপ করুন..." oninput="startCount()" onpaste="return false;"></textarea></div>
-        <div style="text-align: right; margin-top: 15px;"><button class="btn-main" style="width: auto; background: var(--green); padding: 10px 40px;" onclick="finishExam()">Go to Finish</button></div>
+        <div class="input-box">
+            <textarea id="t-input" placeholder="টাইপ করুন..." oninput="startCount()" onpaste="return false;" spellcheck="false" autocomplete="off"></textarea>
+        </div>
+        <div style="text-align: right; margin-top: 15px;">
+            <button class="btn-main" style="width: auto; background: var(--green); padding: 10px 40px;" onclick="finishExam()">Go to Finish</button>
+        </div>
     </div>
 
+    <!-- ফলাফল পেজ -->
     <div id="page-result" class="box hidden">
         <div class="result-header">🔍 টাইপিং ফলাফল ও বিস্তারিত</div>
         <div class="result-grid">
@@ -129,6 +287,7 @@
         <center><button class="btn-main" style="width: 200px; margin-top:20px;" onclick="resetForNewExam()">আবার চেষ্টা করুন</button></center>
     </div>
 
+    <!-- অ্যাডমিন প্যানেল -->
     <div id="page-admin" class="box hidden">
         <h2 style="color:var(--blue)">Admin Panel</h2>
         <div class="box">
@@ -152,7 +311,15 @@
         </div>
         <h4 style="margin-top:20px;">ইউজার ম্যানেজমেন্ট:</h4>
         <table>
-            <thead><tr><th>নাম</th><th>ইউজার</th><th>পাসওয়ার্ড</th><th>মেয়াদ (পরিবর্তন করুন)</th><th>স্ট্যাটাস</th></tr></thead>
+            <thead>
+                <tr>
+                    <th>নাম</th>
+                    <th>ইউজার</th>
+                    <th>পাসওয়ার্ড</th>
+                    <th>মেয়াদ (পরিবর্তন করুন)</th>
+                    <th>স্ট্যাটাস</th>
+                </tr>
+            </thead>
             <tbody id="adm-table"></tbody>
         </table>
         <button class="btn-main" style="background:#666; margin-top:20px; width:auto" onclick="location.reload()">Logout Admin</button>
@@ -160,18 +327,41 @@
 </div>
 
 <script>
-    (function() { emailjs.init("YOUR_PUBLIC_KEY"); })();
+    (function () {
+        if (typeof emailjs !== "undefined") {
+            emailjs.init("YOUR_PUBLIC_KEY");
+        }
+    })();
 
-    let users = JSON.parse(localStorage.getItem('bcc_final_users')) || [];
-    let passage = localStorage.getItem('bcc_final_text') || "প্যাসেজ এখানে যুক্ত করুন।";
-    let examDuration = parseInt(localStorage.getItem('bcc_exam_time')) || 300; 
-    let minWPM = parseInt(localStorage.getItem('bcc_min_wpm')) || 20;
-    
-    let adminPass = "admin123";
-    let timeLeft = examDuration, timerOn = false, timerInt, generatedCode, tempUser;
+    function safeLoadJSON(key, fallback) {
+        try {
+            const raw = localStorage.getItem(key);
+            return raw ? JSON.parse(raw) : fallback;
+        } catch (_) {
+            return fallback;
+        }
+    }
 
-    const segmenter = (typeof Intl !== 'undefined' && Intl.Segmenter)
-        ? new Intl.Segmenter('bn', { granularity: 'grapheme' })
+    function safeSave(key, val) {
+        try {
+            localStorage.setItem(key, val);
+        } catch (_) {}
+    }
+
+    let users = safeLoadJSON("bcc_final_users", []);
+    let passage = localStorage.getItem("bcc_final_text") || "নিয়মিত অনুশীলন করলে টাইপিং গতি ও নির্ভুলতা দুটোই বাড়ে। তাড়াহুড়ো না করে প্রতিটি শব্দ মনোযোগ দিয়ে লিখলে ভুল কম হয় এবং আত্মবিশ্বাস তৈরি হয়।";
+    let examDuration = parseInt(localStorage.getItem("bcc_exam_time"), 10) || 300;
+    let minWPM = parseInt(localStorage.getItem("bcc_min_wpm"), 10) || 20;
+
+    const adminPass = "admin123";
+    let timeLeft = examDuration;
+    let timerOn = false;
+    let timerInt = null;
+    let generatedCode = null;
+    let tempUser = null;
+
+    const segmenter = (typeof Intl !== "undefined" && Intl.Segmenter)
+        ? new Intl.Segmenter("bn", { granularity: "grapheme" })
         : null;
 
     function toUnits(str) {
@@ -191,98 +381,130 @@
             .replace(/'/g, "&#39;");
     }
 
-    document.getElementById('p-text').innerText = passage;
+    document.getElementById("p-text").innerText = passage;
     updateTimerDisplay();
 
     function updateTimerDisplay() {
-        let m = Math.floor(timeLeft / 60), s = timeLeft % 60;
-        document.getElementById('timer').innerText = `${m}:${s < 10 ? '0' : ''}${s}`;
+        const m = Math.floor(timeLeft / 60);
+        const s = timeLeft % 60;
+        document.getElementById("timer").innerText = `${m}:${s < 10 ? "0" : ""}${s}`;
     }
 
     function showPage(id) {
-        document.querySelectorAll('.container > div').forEach(d => d.classList.add('hidden'));
-        document.getElementById(id).classList.remove('hidden');
+        document.querySelectorAll(".container > div").forEach(d => d.classList.add("hidden"));
+        document.getElementById(id).classList.remove("hidden");
     }
 
     function doSignup() {
-        const n = document.getElementById('sign-name').value;
-        const u = document.getElementById('sign-user').value.toLowerCase().trim();
-        const p = document.getElementById('sign-pass').value;
-        const btn = document.getElementById('send-code-btn');
+        const n = document.getElementById("sign-name").value.trim();
+        const u = document.getElementById("sign-user").value.toLowerCase().trim();
+        const p = document.getElementById("sign-pass").value;
+        const btn = document.getElementById("send-code-btn");
+
         if (!u.endsWith("@gmail.com")) return alert("শুধুমাত্র Gmail ব্যবহার করুন!");
         if (n === "" || p.length < 6) return alert("সব ঘর সঠিক তথ্য দিয়ে পূরণ করুন!");
+
         generatedCode = Math.floor(1000 + Math.random() * 9000);
         tempUser = { name: n, user: u, pass: p };
-        btn.innerText = "পাঠানো হচ্ছে..."; btn.disabled = true;
-        emailjs.send("YOUR_SERVICE_ID", "YOUR_TEMPLATE_ID", { to_email: u, to_name: n, code: generatedCode })
-        .then(() => {
-            alert("আপনার জিমেইলে কোড পাঠানো হয়েছে। " + generatedCode);
-            document.getElementById('sign-inputs').classList.add('hidden');
-            document.getElementById('verify-div').classList.remove('hidden');
-        }, () => {
-            alert("মেইল পাঠানো সম্ভব হয়নি। কোড: " + generatedCode);
-            document.getElementById('sign-inputs').classList.add('hidden');
-            document.getElementById('verify-div').classList.remove('hidden');
-        });
+        btn.innerText = "পাঠানো হচ্ছে...";
+        btn.disabled = true;
+
+        const openVerify = (msg) => {
+            alert(msg);
+            document.getElementById("sign-inputs").classList.add("hidden");
+            document.getElementById("verify-div").classList.remove("hidden");
+        };
+
+        if (typeof emailjs !== "undefined") {
+            emailjs.send("YOUR_SERVICE_ID", "YOUR_TEMPLATE_ID", {
+                to_email: u,
+                to_name: n,
+                code: generatedCode
+            }).then(
+                () => openVerify("আপনার জিমেইলে কোড পাঠানো হয়েছে। কোড: " + generatedCode),
+                () => openVerify("মেইল পাঠানো সম্ভব হয়নি। কোড: " + generatedCode)
+            );
+        } else {
+            openVerify("কোড: " + generatedCode);
+        }
     }
 
     function doLogin() {
-        users = JSON.parse(localStorage.getItem('bcc_final_users')) || [];
-        const u = document.getElementById('login-user').value.toLowerCase().trim();
-        const p = document.getElementById('login-pass').value;
+        users = safeLoadJSON("bcc_final_users", []);
+        const u = document.getElementById("login-user").value.toLowerCase().trim();
+        const p = document.getElementById("login-pass").value;
         const found = users.find(x => x.user === u && x.pass === p);
+
         if (found) {
-            if (new Date().getTime() > found.expiry) return alert("আপনার অ্যাকাউন্টের মেয়াদ শেষ হয়েছে! এডমিনের সাথে যোগাযোগ করুন।");
+            if (Date.now() > found.expiry) {
+                return alert("আপনার অ্যাকাউন্টের মেয়াদ শেষ হয়েছে! এডমিনের সাথে যোগাযোগ করুন।");
+            }
             clearInterval(timerInt);
             timerOn = false;
             timeLeft = examDuration;
             updateTimerDisplay();
-            document.getElementById('display-name').innerText = found.name;
-            document.getElementById('t-input').value = "";
-            showPage('page-exam');
-        } else alert("ভুল তথ্য!");
+            document.getElementById("display-name").innerText = found.name;
+            document.getElementById("t-input").value = "";
+            showPage("page-exam");
+        } else {
+            alert("ভুল তথ্য!");
+        }
     }
 
     function verifyAndFinish() {
-        const code = document.getElementById('verify-code').value;
-        if (code === generatedCode.toString()) {
-            let exp = new Date(); exp.setDate(exp.getDate() + 30);
+        const code = document.getElementById("verify-code").value.trim();
+        if (generatedCode !== null && code === generatedCode.toString()) {
+            const exp = new Date();
+            exp.setDate(exp.getDate() + 30);
             users.push({ ...tempUser, expiry: exp.getTime() });
-            localStorage.setItem('bcc_final_users', JSON.stringify(users));
-            alert("রেজিস্ট্রেশন সফল!"); location.reload();
-        } else alert("ভুল কোড!");
+            safeSave("bcc_final_users", JSON.stringify(users));
+            alert("রেজিস্ট্রেশন সফল!");
+            location.reload();
+        } else {
+            alert("ভুল কোড!");
+        }
     }
 
     function doRecover() {
-        const email = document.getElementById('recover-email').value.toLowerCase().trim();
+        users = safeLoadJSON("bcc_final_users", []);
+        const email = document.getElementById("recover-email").value.toLowerCase().trim();
         const found = users.find(x => x.user === email);
-        if (found) alert("আপনার পাসওয়ার্ড: " + found.pass); else alert("ইমেইল পাওয়া যায়নি!");
+        if (found) alert("আপনার পাসওয়ার্ড: " + found.pass);
+        else alert("ইমেইল পাওয়া যায়নি!");
     }
 
     function checkAdminAccess() {
-        if (document.getElementById('admin-entry-pass').value === adminPass) {
-            document.getElementById('adm-text').value = passage;
-            document.getElementById('adm-time').value = examDuration;
-            document.getElementById('adm-min-wpm').value = minWPM;
-            renderAdminTable(); showPage('page-admin');
-        } else alert("ভুল এডমিন পাসওয়ার্ড!");
+        if (document.getElementById("admin-entry-pass").value === adminPass) {
+            document.getElementById("adm-text").value = passage;
+            document.getElementById("adm-time").value = String(examDuration);
+            document.getElementById("adm-min-wpm").value = String(minWPM);
+            renderAdminTable();
+            showPage("page-admin");
+        } else {
+            alert("ভুল এডমিন পাসওয়ার্ড!");
+        }
     }
 
     function renderAdminTable() {
-        const tbody = document.getElementById('adm-table');
+        const tbody = document.getElementById("adm-table");
         tbody.innerHTML = "";
         users.forEach((u, index) => {
-            const status = new Date().getTime() > u.expiry ? "<span style='color:red'>Expired</span>" : "<span style='color:green'>Active</span>";
-            const dateStr = new Date(u.expiry).toISOString().split('T')[0];
+            const status = Date.now() > u.expiry
+                ? "<span style='color:red'>Expired</span>"
+                : "<span style='color:green'>Active</span>";
+            const dateStr = new Date(u.expiry).toISOString().split("T")[0];
             tbody.innerHTML += `<tr><td>${escapeHTML(u.name)}</td><td>${escapeHTML(u.user)}</td><td>${escapeHTML(u.pass)}</td><td><input type="date" value="${dateStr}" class="expiry-edit" onchange="updateExpiry(${index}, this.value)"></td><td>${status}</td></tr>`;
         });
     }
 
     function updateExpiry(index, newVal) {
-        if (newVal) {
-            users[index].expiry = new Date(newVal).getTime();
-            localStorage.setItem('bcc_final_users', JSON.stringify(users));
-            renderAdminTable();
+        if (newVal && users[index]) {
+            const parsedDate = new Date(newVal + "T23:59:59").getTime();
+            if (!Number.isNaN(parsedDate)) {
+                users[index].expiry = parsedDate;
+                safeSave("bcc_final_users", JSON.stringify(users));
+                renderAdminTable();
+            }
         }
     }
 
@@ -305,10 +527,10 @@
         clearInterval(timerInt);
         timerOn = false;
 
-        const inpBox = document.getElementById('t-input');
+        const inpBox = document.getElementById("t-input");
         const rawInput = inpBox.value;
-        const normalizedInp = rawInput.normalize('NFC');
-        const normalizedPassage = passage.normalize('NFC');
+        const normalizedInp = rawInput.normalize("NFC");
+        const normalizedPassage = passage.normalize("NFC");
 
         const pWords = normalizedPassage.trim().split(/\s+/).filter(Boolean);
         const iWords = normalizedInp.trim() === "" ? [] : normalizedInp.trim().split(/\s+/);
@@ -349,7 +571,6 @@
         const timeSpentSeconds = Math.max(1, examDuration - timeLeft);
         const activeMins = timeSpentSeconds / 60;
 
-        // নির্ভুল Net WPM (5 stroke = 1 word, শুধুমাত্র সঠিক ক্যারেক্টারের ভিত্তিতে)
         const netWordsByStroke = correctUnits / 5;
         const wpm = (netWordsByStroke / activeMins).toFixed(2);
 
@@ -361,9 +582,9 @@
             : "0.00";
 
         const isBangla = /[\u0980-\u09FF]/.test(passage);
-        document.getElementById('r-lang').innerText = isBangla ? "Bangla" : "English";
+        document.getElementById("r-lang").innerText = isBangla ? "Bangla" : "English";
 
-        const statusTag = document.getElementById('r-status');
+        const statusTag = document.getElementById("r-status");
         const hasTypedAnything = totalTypedUnits > 0;
         if (hasTypedAnything && parseFloat(wpm) >= minWPM && parseFloat(errorRate) <= 5.00) {
             statusTag.innerText = "PASS";
@@ -373,30 +594,30 @@
             statusTag.style.color = "var(--red)";
         }
 
-        document.getElementById('r-total-time-label').innerText = (examDuration / 60) + " মিনিট";
-        document.getElementById('r-date').innerText = new Date().toLocaleDateString();
-        document.getElementById('r-time-taken').innerText = `${Math.floor(timeSpentSeconds / 60)}:${(timeSpentSeconds % 60).toString().padStart(2, '0')}`;
-        document.getElementById('r-wpm').innerText = wpm;
-        document.getElementById('r-acc').innerText = accuracy.toFixed(2) + "%";
-        document.getElementById('r-words').innerText = (correctUnits / 5).toFixed(1) + ` (${correctWordsCount} শব্দ)`;
-        document.getElementById('r-char').innerText = totalTypedUnits;
-        document.getElementById('r-cor').innerText = correctUnits;
-        document.getElementById('r-wrong').innerText = wrongWordsCount;
-        document.getElementById('r-err').innerText = errorRate + "%";
-        document.getElementById('user-compare-text').innerHTML = comparisonHTML || "<span style='color:gray;'>কোনো লেখা টাইপ করা হয়নি।</span>";
-        document.getElementById('original-text-result').innerText = passage;
-        showPage('page-result');
+        document.getElementById("r-total-time-label").innerText = (examDuration / 60) + " মিনিট";
+        document.getElementById("r-date").innerText = new Date().toLocaleDateString();
+        document.getElementById("r-time-taken").innerText = `${Math.floor(timeSpentSeconds / 60)}:${(timeSpentSeconds % 60).toString().padStart(2, "0")}`;
+        document.getElementById("r-wpm").innerText = wpm;
+        document.getElementById("r-acc").innerText = accuracy.toFixed(2) + "%";
+        document.getElementById("r-words").innerText = (correctUnits / 5).toFixed(1) + ` (${correctWordsCount} শব্দ)`;
+        document.getElementById("r-char").innerText = totalTypedUnits;
+        document.getElementById("r-cor").innerText = correctUnits;
+        document.getElementById("r-wrong").innerText = wrongWordsCount;
+        document.getElementById("r-err").innerText = errorRate + "%";
+        document.getElementById("user-compare-text").innerHTML = comparisonHTML || "<span style='color:gray;'>কোনো লেখা টাইপ করা হয়নি।</span>";
+        document.getElementById("original-text-result").innerText = passage;
+        showPage("page-result");
     }
 
     function resetForNewExam() {
-        document.getElementById('t-input').value = "";
+        document.getElementById("t-input").value = "";
         location.reload();
     }
 
     function saveAdminSettings() {
-        localStorage.setItem('bcc_exam_time', document.getElementById('adm-time').value);
-        localStorage.setItem('bcc_min_wpm', document.getElementById('adm-min-wpm').value || "20");
-        localStorage.setItem('bcc_final_text', document.getElementById('adm-text').value);
+        safeSave("bcc_exam_time", document.getElementById("adm-time").value);
+        safeSave("bcc_min_wpm", document.getElementById("adm-min-wpm").value || "20");
+        safeSave("bcc_final_text", document.getElementById("adm-text").value);
         alert("সেটিংস সফলভাবে সেভ হয়েছে!");
         location.reload();
     }
