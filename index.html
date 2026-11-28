@@ -558,12 +558,6 @@
                 comparisonHTML += `<span class="correct-word">${escapeHTML(userWord)}</span> `;
             } else {
                 wrongWordsCount++;
-                let wordMatched = 0;
-                const minU = Math.min(targetUnits.length, userUnits.length);
-                for (let k = 0; k < minU; k++) {
-                    if (userUnits[k] === targetUnits[k]) wordMatched++;
-                }
-                correctUnits += wordMatched;
                 comparisonHTML += `<span class="error-highlight">${escapeHTML(userWord)}</span> `;
             }
         }
